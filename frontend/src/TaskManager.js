@@ -161,7 +161,7 @@ const TaskCard = ({ task, onEdit, onDelete, onStatusChange }) => {
   );
 };
 
-const TaskManager = () => {
+const TaskManager = ({ theme, setTheme }) => {
   const [tasks, setTasks] = useState([]);
   const [filteredTasks, setFilteredTasks] = useState([]);
   const [loading, setLoading] = useState(true);

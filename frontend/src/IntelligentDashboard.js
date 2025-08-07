@@ -367,15 +367,15 @@ const IntelligentDashboard = ({ theme, setTheme }) => {
           />
         )}
 
-        {/* Welcome Experience for New Users */}
+        {/* Enhanced Welcome Experience for New Users */}
         {stats && (stats.total_tasks === 0 && stats.total_projects === 0) && (
-          <div className="bg-gradient-to-br from-purple-600 via-pink-500 to-indigo-600 rounded-2xl p-8 text-white relative overflow-hidden shadow-2xl">
+          <div className="bg-white bg-opacity-20 backdrop-filter backdrop-blur-lg rounded-2xl p-8 border border-white border-opacity-30 shadow-2xl relative overflow-hidden">
             <div className="relative z-10">
               <div className="flex items-center gap-4 mb-6">
                 <div className="text-6xl animate-bounce">🚀</div>
                 <div>
-                  <h2 className="text-3xl font-bold mb-2">Welcome to the Future of Productivity!</h2>
-                  <p className="text-purple-100 text-lg">
+                  <h2 className="text-3xl font-bold mb-2 text-white">Welcome to the Future of Productivity!</h2>
+                  <p className="text-white text-opacity-90 text-lg">
                     This isn't just a task manager - it's your AI-powered productivity companion with emotional intelligence, 
                     habit tracking, and gamified achievements that evolve with you!
                   </p>
@@ -383,27 +383,27 @@ const IntelligentDashboard = ({ theme, setTheme }) => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <div className="bg-white bg-opacity-20 rounded-xl p-4 backdrop-filter backdrop-blur-sm">
-                  <h3 className="font-bold text-lg mb-2">🧠 Emotional AI</h3>
-                  <p className="text-purple-100 text-sm">
+                <div className="bg-white bg-opacity-20 rounded-xl p-4 backdrop-filter backdrop-blur-sm border border-white border-opacity-30">
+                  <h3 className="font-bold text-lg mb-2 text-white">🧠 Emotional AI</h3>
+                  <p className="text-white text-opacity-80 text-sm">
                     Select your mood and watch AI curate perfect tasks for your emotional state
                   </p>
                 </div>
-                <div className="bg-white bg-opacity-20 rounded-xl p-4 backdrop-filter backdrop-blur-sm">
-                  <h3 className="font-bold text-lg mb-2">🌱 Habit Evolution</h3>
-                  <p className="text-purple-100 text-sm">
+                <div className="bg-white bg-opacity-20 rounded-xl p-4 backdrop-filter backdrop-blur-sm border border-white border-opacity-30">
+                  <h3 className="font-bold text-lg mb-2 text-white">🌱 Habit Evolution</h3>
+                  <p className="text-white text-opacity-80 text-sm">
                     Build visual streak chains and unlock productivity boosts through momentum energy
                   </p>
                 </div>
-                <div className="bg-white bg-opacity-20 rounded-xl p-4 backdrop-filter backdrop-blur-sm">
-                  <h3 className="font-bold text-lg mb-2">🏆 Dynamic Achievements</h3>
-                  <p className="text-purple-100 text-sm">
+                <div className="bg-white bg-opacity-20 rounded-xl p-4 backdrop-filter backdrop-blur-sm border border-white border-opacity-30">
+                  <h3 className="font-bold text-lg mb-2 text-white">🏆 Dynamic Achievements</h3>
+                  <p className="text-white text-opacity-80 text-sm">
                     Earn personalized badges that adapt to your unique work patterns
                   </p>
                 </div>
-                <div className="bg-white bg-opacity-20 rounded-xl p-4 backdrop-filter backdrop-blur-sm">
-                  <h3 className="font-bold text-lg mb-2">🦉 Spirit Companion</h3>
-                  <p className="text-purple-100 text-sm">
+                <div className="bg-white bg-opacity-20 rounded-xl p-4 backdrop-filter backdrop-blur-sm border border-white border-opacity-30">
+                  <h3 className="font-bold text-lg mb-2 text-white">🦉 Spirit Companion</h3>
+                  <p className="text-white text-opacity-80 text-sm">
                     Watch your productivity spirit animal evolve as you grow and achieve
                   </p>
                 </div>
@@ -412,19 +412,19 @@ const IntelligentDashboard = ({ theme, setTheme }) => {
               <div className="flex flex-wrap gap-4 justify-center">
                 <button
                   onClick={() => navigate('/tasks')}
-                  className="bg-white text-purple-600 px-8 py-3 rounded-xl font-bold hover:bg-purple-50 transition-all transform hover:scale-105 shadow-lg"
+                  className="bg-white bg-opacity-30 backdrop-filter backdrop-blur-lg text-white px-8 py-3 rounded-xl font-bold hover:bg-opacity-40 transition-all transform hover:scale-105 shadow-lg border border-white border-opacity-30"
                 >
                   🎯 Create Smart Task
                 </button>
                 <button
                   onClick={() => setActivePanel('mood')}
-                  className="bg-purple-600 bg-opacity-40 border-2 border-white text-white px-8 py-3 rounded-xl font-bold hover:bg-opacity-60 transition-all transform hover:scale-105"
+                  className="bg-white bg-opacity-20 backdrop-filter backdrop-blur-lg border-2 border-white border-opacity-30 text-white px-8 py-3 rounded-xl font-bold hover:bg-opacity-30 transition-all transform hover:scale-105"
                 >
                   🧠 Try Mood AI
                 </button>
                 <button
                   onClick={() => setActivePanel('companion')}
-                  className="bg-transparent border-2 border-white text-white px-8 py-3 rounded-xl font-bold hover:bg-white hover:text-purple-600 transition-all transform hover:scale-105"
+                  className="bg-transparent border-2 border-white border-opacity-50 text-white px-8 py-3 rounded-xl font-bold hover:bg-white hover:bg-opacity-20 transition-all transform hover:scale-105"
                 >
                   🦉 Meet Your Spirit Animal
                 </button>
@@ -432,10 +432,10 @@ const IntelligentDashboard = ({ theme, setTheme }) => {
             </div>
             
             {/* Animated Background Elements */}
-            <div className="absolute top-0 right-0 opacity-10 text-9xl transform rotate-12 animate-pulse">
+            <div className="absolute top-0 right-0 opacity-10 text-9xl transform rotate-12 animate-pulse text-white">
               🧠⚡🎮🏆🌱🎯
             </div>
-            <div className="absolute bottom-0 left-0 opacity-5 text-6xl transform -rotate-12 animate-bounce">
+            <div className="absolute bottom-0 left-0 opacity-5 text-6xl transform -rotate-12 animate-bounce text-white">
               🦉🔥💫✨
             </div>
           </div>
@@ -449,6 +449,8 @@ const IntelligentDashboard = ({ theme, setTheme }) => {
         onFocusComplete={handleFocusComplete}
       />
     </Layout>
+  </FuturisticBackground>
+  );
   );
 };
 

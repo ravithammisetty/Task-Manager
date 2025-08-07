@@ -126,13 +126,13 @@ class BackendTester:
 
     def test_user_login(self):
         """Test user login endpoint"""
-        if not self.test_user_id:
+        if not self.test_user_id or not self.test_user_email:
             self.log_result("User Login", False, "No test user available", 0)
             return False
             
         login_data = {
-            "email": f"sarah.johnson+{int(time.time())}@techcorp.com",
-            "password": "SecurePass123!"
+            "email": self.test_user_email,  # Use stored email
+            "password": self.test_user_password
         }
         
         response, response_time, error = self.make_request("POST", "/auth/login", login_data)

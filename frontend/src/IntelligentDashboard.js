@@ -21,6 +21,7 @@ import {
   ProgressSpiritAnimal
 } from './AdvancedGameFeatures';
 import { DynamicAchievementSystem } from './GameFeatures';
+import FuturisticBackground from './FuturisticBackground';
 import { API } from './App';
 
 const IntelligentDashboard = ({ theme, setTheme }) => {

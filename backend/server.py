@@ -239,9 +239,55 @@ async def get_me(current_user: User = Depends(get_current_user)):
 # Task routes
 @api_router.post("/tasks", response_model=Task)
 async def create_task(task_data: TaskCreate, current_user: User = Depends(get_current_user)):
-    task = Task(**task_data.dict(), user_id=current_user.id)
-    await db.tasks.insert_one(task.dict())
-    return task
+    try:
+        # Validate required fields
+        if not task_data.title or task_data.title.strip() == "":
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Task title is required"
+            )
+        
+        # Validate priority
+        valid_priorities = ["low", "medium", "high"]
+        if task_data.priority not in valid_priorities:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Priority must be one of: {', '.join(valid_priorities)}"
+            )
+        
+        # Validate due date (if provided)
+        if task_data.due_date:
+            try:
+                datetime.fromisoformat(str(task_data.due_date).replace('Z', '+00:00'))
+            except ValueError:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Invalid due date format"
+                )
+        
+        # Validate project exists (if provided)
+        if task_data.project_id:
+            project = await db.projects.find_one({
+                "id": task_data.project_id, 
+                "user_id": current_user.id
+            })
+            if not project:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Project not found"
+                )
+        
+        task = Task(**task_data.dict(), user_id=current_user.id)
+        await db.tasks.insert_one(task.dict())
+        return task
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Task creation error: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Task creation failed"
+        )
 
 @api_router.get("/tasks", response_model=List[Task])
 async def get_tasks(project_id: Optional[str] = None, current_user: User = Depends(get_current_user)):

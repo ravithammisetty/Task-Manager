@@ -31,7 +31,7 @@ api_router = APIRouter(prefix="/api")
 # JWT settings
 JWT_SECRET = "your-secret-key-change-in-production"
 JWT_ALGORITHM = "HS256"
-security = HTTPBearer()
+security = HTTPBearer(auto_error=False)
 
 # Models
 class User(BaseModel):

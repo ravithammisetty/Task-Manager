@@ -591,23 +591,110 @@ body {
   100% { left: 100%; }
 }
 
-/* Responsive enhancements */
-@media (max-width: 768px) {
-  .spirit-animal {
-    font-size: 4rem;
-  }
-  
-  .mood-selector {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  
-  .achievement-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .habit-chain {
-    flex-wrap: wrap;
-  }
+/* Enhanced glassmorphism for futuristic theme */
+.futuristic-background .bg-white {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2) !important;
+}
+
+.futuristic-background .text-gray-900 {
+  color: rgba(255, 255, 255, 0.95) !important;
+}
+
+.futuristic-background .text-gray-800 {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.futuristic-background .text-gray-700 {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+.futuristic-background .text-gray-600 {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.futuristic-background .text-gray-500 {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Stats cards with glassmorphism */
+.futuristic-background .stats-card {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.3) !important;
+}
+
+/* Navigation with glassmorphism */
+.futuristic-background .nav-item-inactive {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+.futuristic-background .nav-item-active {
+  background: rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: blur(15px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.4) !important;
+}
+
+/* Task and project cards */
+.futuristic-background .task-card,
+.futuristic-background .kanban-card {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.25) !important;
+}
+
+/* Form inputs */
+.futuristic-background .form-input {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+}
+
+.futuristic-background .form-input::placeholder {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* Buttons */
+.futuristic-background .btn-primary {
+  background: rgba(102, 126, 234, 0.8) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 8px 32px 0 rgba(102, 126, 234, 0.3) !important;
+}
+
+.futuristic-background .btn-secondary {
+  background: rgba(255, 255, 255, 0.15) !important;
+  backdrop-filter: blur(10px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Modal overlay adjustments */
+.futuristic-background .modal-overlay {
+  backdrop-filter: blur(5px) !important;
+}
+
+.futuristic-background .modal-content {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+}
+
+.futuristic-background .modal-content .text-gray-900,
+.futuristic-background .modal-content .text-gray-800,
+.futuristic-background .modal-content .text-gray-700 {
+  color: #1f2937 !important;
 }
 
 /* Loading spinner */

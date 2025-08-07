@@ -70,9 +70,9 @@ class BackendTester:
                 
             return response, response_time, None
             
-        except requests.exceptions.RequestException as e:
+        except Exception as e:
             response_time = time.time() - start_time
-            return None, response_time, f"Request failed: {str(e)}"
+            return None, response_time, f"Request failed: {str(e)} - URL: {url} - Headers: {request_headers}"
 
     def test_user_registration(self):
         """Test user registration endpoint"""

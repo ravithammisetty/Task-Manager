@@ -14,26 +14,39 @@ import {
   ProjectIcon,
   DashboardIcon
 } from './Components';
+import { 
+  MoodBasedCurator, 
+  HabitMomentumTracker, 
+  DynamicAchievementSystem 
+} from './GameFeatures';
 import { API } from './App';
 
 const Dashboard = ({ theme, setTheme }) => {
   const [stats, setStats] = useState(null);
+  const [allTasks, setAllTasks] = useState([]);
+  const [filteredTasks, setFilteredTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [showGameFeatures, setShowGameFeatures] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetchStats();
+    fetchDashboardData();
   }, []);
 
-  const fetchStats = async () => {
+  const fetchDashboardData = async () => {
     try {
-      const response = await axios.get(`${API}/dashboard/stats`);
-      setStats(response.data);
+      const [statsResponse, tasksResponse] = await Promise.all([
+        axios.get(`${API}/dashboard/stats`),
+        axios.get(`${API}/tasks`)
+      ]);
+      setStats(statsResponse.data);
+      setAllTasks(tasksResponse.data);
+      setFilteredTasks(tasksResponse.data);
     } catch (error) {
-      setError('Failed to load dashboard stats');
-      console.error('Error fetching stats:', error);
+      setError('Failed to load dashboard data');
+      console.error('Error fetching dashboard data:', error);
     } finally {
       setLoading(false);
     }
@@ -49,9 +62,14 @@ const Dashboard = ({ theme, setTheme }) => {
     navigate('/login');
   };
 
+  const handleAchievementUnlocked = (achievement) => {
+    // You could add analytics tracking here
+    console.log('Achievement unlocked:', achievement.title);
+  };
+
   if (loading) {
     return (
-      <Layout>
+      <Layout theme={theme} setTheme={setTheme}>
         <LoadingSpinner text="Loading dashboard..." />
       </Layout>
     );
@@ -59,11 +77,11 @@ const Dashboard = ({ theme, setTheme }) => {
 
   if (error) {
     return (
-      <Layout>
+      <Layout theme={theme} setTheme={setTheme}>
         <div className="text-center py-12">
           <p className="text-red-600 mb-4">{error}</p>
           <button 
-            onClick={fetchStats}
+            onClick={fetchDashboardData}
             className="btn-primary px-6 py-2 rounded-xl"
           >
             Retry
@@ -83,11 +101,47 @@ const Dashboard = ({ theme, setTheme }) => {
       />
       
       <Header 
-        title="Dashboard" 
-        subtitle="Overview of your tasks and projects"
+        title="Intelligent Dashboard" 
+        subtitle="Your AI-powered productivity companion"
+        actions={
+          <button
+            onClick={() => setShowGameFeatures(!showGameFeatures)}
+            className={`px-4 py-2 rounded-xl font-medium transition-all ${
+              showGameFeatures 
+                ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg' 
+                : 'bg-white text-gray-700 border border-gray-300 hover:border-purple-400'
+            }`}
+          >
+            {showGameFeatures ? '📊 Standard View' : '🚀 Smart Features'}
+          </button>
+        }
       />
 
-      {/* Stats Grid */}
+      {/* Smart Features Section */}
+      {showGameFeatures && (
+        <div className="space-y-6 mb-8">
+          {/* Mood-Based Task Curation */}
+          <MoodBasedCurator 
+            tasks={allTasks} 
+            onTasksFiltered={setFilteredTasks}
+          />
+
+          {/* Habit Momentum Tracker */}
+          <HabitMomentumTracker 
+            tasks={allTasks} 
+            userId={user?.id}
+          />
+
+          {/* Dynamic Achievement System */}
+          <DynamicAchievementSystem 
+            tasks={allTasks}
+            user={user}
+            onAchievementUnlocked={handleAchievementUnlocked}
+          />
+        </div>
+      )}
+
+      {/* Enhanced Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
         <StatsCard
           title="Total Tasks"
@@ -134,15 +188,15 @@ const Dashboard = ({ theme, setTheme }) => {
       </div>
 
       {/* Quick Actions */}
-      <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      <div className="bg-white bg-opacity-95 backdrop-filter backdrop-blur-lg rounded-2xl p-6 shadow-lg border border-white border-opacity-20 mb-6">
         <h2 className="text-xl font-bold text-gray-900 mb-6">Quick Actions</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
             onClick={() => navigate('/tasks')}
-            className="p-6 border border-gray-200 rounded-xl hover:border-purple-300 hover:bg-purple-50 transition-all text-left"
+            className="p-6 border border-gray-200 rounded-xl hover:border-purple-300 hover:bg-purple-50 transition-all text-left group"
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
                 <TaskIcon size={24} className="text-purple-600" />
               </div>
               <div>
@@ -154,10 +208,10 @@ const Dashboard = ({ theme, setTheme }) => {
           
           <button
             onClick={() => navigate('/projects')}
-            className="p-6 border border-gray-200 rounded-xl hover:border-purple-300 hover:bg-purple-50 transition-all text-left"
+            className="p-6 border border-gray-200 rounded-xl hover:border-purple-300 hover:bg-purple-50 transition-all text-left group"
           >
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center">
+              <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
                 <ProjectIcon size={24} className="text-purple-600" />
               </div>
               <div>
@@ -169,26 +223,38 @@ const Dashboard = ({ theme, setTheme }) => {
         </div>
       </div>
       
-      {/* Welcome Message */}
+      {/* Enhanced Welcome Message */}
       {stats && (stats.total_tasks === 0 && stats.total_projects === 0) && (
-        <div className="bg-gradient-to-r from-purple-500 to-indigo-600 rounded-2xl p-8 mt-6 text-white">
-          <h2 className="text-2xl font-bold mb-4">Welcome to Task Manager! 🎉</h2>
-          <p className="text-purple-100 mb-6">
-            Get started by creating your first task or project. Stay organized and boost your productivity!
-          </p>
-          <div className="flex gap-4">
-            <button
-              onClick={() => navigate('/tasks')}
-              className="bg-white text-purple-600 px-6 py-2 rounded-xl font-medium hover:bg-purple-50 transition-colors"
-            >
-              Create First Task
-            </button>
-            <button
-              onClick={() => navigate('/projects')}
-              className="bg-purple-600 bg-opacity-30 text-white px-6 py-2 rounded-xl font-medium hover:bg-opacity-40 transition-colors"
-            >
-              Create First Project
-            </button>
+        <div className="bg-gradient-to-r from-purple-500 to-indigo-600 rounded-2xl p-8 text-white relative overflow-hidden">
+          <div className="relative z-10">
+            <h2 className="text-2xl font-bold mb-4">🎉 Welcome to Your Smart Task Manager!</h2>
+            <p className="text-purple-100 mb-6">
+              This isn't just another todo app - it's your AI-powered productivity companion with mood-based curation, 
+              habit tracking, and gamified achievements!
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <button
+                onClick={() => navigate('/tasks')}
+                className="bg-white text-purple-600 px-6 py-3 rounded-xl font-medium hover:bg-purple-50 transition-colors"
+              >
+                🎯 Create Smart Task
+              </button>
+              <button
+                onClick={() => navigate('/projects')}
+                className="bg-purple-600 bg-opacity-30 text-white px-6 py-3 rounded-xl font-medium hover:bg-opacity-40 transition-colors"
+              >
+                🚀 Start Project
+              </button>
+              <button
+                onClick={() => setShowGameFeatures(true)}
+                className="bg-transparent border-2 border-white text-white px-6 py-3 rounded-xl font-medium hover:bg-white hover:text-purple-600 transition-colors"
+              >
+                ✨ Explore Smart Features
+              </button>
+            </div>
+          </div>
+          <div className="absolute top-0 right-0 opacity-10 text-6xl transform rotate-12">
+            🧠⚡🎮🏆
           </div>
         </div>
       )}

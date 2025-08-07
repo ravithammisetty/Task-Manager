@@ -22,6 +22,7 @@ import {
   DeleteIcon,
   TaskIcon
 } from './Components';
+import { MoodBasedCurator } from './GameFeatures';
 import { API } from './App';
 
 const TaskForm = ({ task, onSubmit, onCancel, loading }) => {
@@ -51,7 +52,7 @@ const TaskForm = ({ task, onSubmit, onCancel, loading }) => {
     <form onSubmit={handleSubmit}>
       <FormField label="Task Title" required>
         <Input
-          placeholder="Enter task title"
+          placeholder="Enter task title (try: daily exercise, weekly review, design mockup)"
           value={formData.title}
           onChange={(value) => setFormData({ ...formData, title: value })}
           required
@@ -60,7 +61,7 @@ const TaskForm = ({ task, onSubmit, onCancel, loading }) => {
 
       <FormField label="Description">
         <Textarea
-          placeholder="Enter task description"
+          placeholder="Describe your task in detail for better AI insights..."
           value={formData.description}
           onChange={(value) => setFormData({ ...formData, description: value })}
           rows={4}
@@ -83,12 +84,18 @@ const TaskForm = ({ task, onSubmit, onCancel, loading }) => {
         />
       </FormField>
 
+      <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-4">
+        <div className="text-sm text-blue-800">
+          <strong>💡 Smart Tip:</strong> Use keywords like "daily", "weekly", "exercise", or "review" to enable habit tracking and mood-based suggestions!
+        </div>
+      </div>
+
       <div className="flex gap-3 justify-end">
         <Button variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
         <Button variant="primary" type="submit" loading={loading}>
-          {task ? 'Update Task' : 'Create Task'}
+          {task ? 'Update Task' : 'Create Smart Task'}
         </Button>
       </div>
     </form>
@@ -111,11 +118,20 @@ const TaskCard = ({ task, onEdit, onDelete, onStatusChange }) => {
   };
 
   const isOverdue = task.due_date && new Date(task.due_date) < new Date() && task.status !== 'completed';
+  const isHabitTask = task.title.toLowerCase().includes('daily') || 
+                     task.title.toLowerCase().includes('weekly') ||
+                     task.description?.toLowerCase().includes('habit');
 
   return (
-    <div className={`task-card ${isOverdue ? 'border-red-300 bg-red-50' : ''}`}>
+    <div className={`task-card relative ${isOverdue ? 'border-red-300 bg-red-50' : ''}`}>
+      {isHabitTask && (
+        <div className="absolute top-2 right-2 bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full flex items-center gap-1">
+          🌱 <span>Habit</span>
+        </div>
+      )}
+      
       <div className="flex justify-between items-start mb-4">
-        <h3 className="font-semibold text-gray-900 flex-1">{task.title}</h3>
+        <h3 className="font-semibold text-gray-900 flex-1 pr-2">{task.title}</h3>
         <div className="flex gap-2 ml-4">
           <button
             onClick={() => onEdit(task)}
@@ -164,12 +180,14 @@ const TaskCard = ({ task, onEdit, onDelete, onStatusChange }) => {
 const TaskManager = ({ theme, setTheme }) => {
   const [tasks, setTasks] = useState([]);
   const [filteredTasks, setFilteredTasks] = useState([]);
+  const [displayTasks, setDisplayTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [editingTask, setEditingTask] = useState(null);
   const [submitLoading, setSubmitLoading] = useState(false);
   const [filter, setFilter] = useState('all');
   const [sortBy, setSortBy] = useState('created_at');
+  const [showMoodCurator, setShowMoodCurator] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -179,12 +197,14 @@ const TaskManager = ({ theme, setTheme }) => {
 
   useEffect(() => {
     applyFiltersAndSort();
-  }, [tasks, filter, sortBy]);
+  }, [filteredTasks, filter, sortBy]);
 
   const fetchTasks = async () => {
     try {
       const response = await axios.get(`${API}/tasks`);
-      setTasks(response.data);
+      const tasksData = response.data;
+      setTasks(tasksData);
+      setFilteredTasks(tasksData);
     } catch (error) {
       console.error('Error fetching tasks:', error);
     } finally {
@@ -193,7 +213,7 @@ const TaskManager = ({ theme, setTheme }) => {
   };
 
   const applyFiltersAndSort = () => {
-    let filtered = [...tasks];
+    let filtered = [...filteredTasks];
 
     // Apply filters
     if (filter !== 'all') {
@@ -203,6 +223,12 @@ const TaskManager = ({ theme, setTheme }) => {
           task.due_date && 
           new Date(task.due_date) < now && 
           task.status !== 'completed'
+        );
+      } else if (filter === 'habits') {
+        filtered = filtered.filter(task => 
+          task.title.toLowerCase().includes('daily') || 
+          task.title.toLowerCase().includes('weekly') ||
+          task.description?.toLowerCase().includes('habit')
         );
       } else {
         filtered = filtered.filter(task => task.status === filter);
@@ -226,14 +252,16 @@ const TaskManager = ({ theme, setTheme }) => {
       }
     });
 
-    setFilteredTasks(filtered);
+    setDisplayTasks(filtered);
   };
 
   const handleCreateTask = async (taskData) => {
     setSubmitLoading(true);
     try {
       const response = await axios.post(`${API}/tasks`, taskData);
-      setTasks([response.data, ...tasks]);
+      const newTasks = [response.data, ...tasks];
+      setTasks(newTasks);
+      setFilteredTasks(newTasks);
       setShowModal(false);
     } catch (error) {
       console.error('Error creating task:', error);
@@ -246,7 +274,9 @@ const TaskManager = ({ theme, setTheme }) => {
     setSubmitLoading(true);
     try {
       const response = await axios.put(`${API}/tasks/${editingTask.id}`, taskData);
-      setTasks(tasks.map(task => task.id === editingTask.id ? response.data : task));
+      const updatedTasks = tasks.map(task => task.id === editingTask.id ? response.data : task);
+      setTasks(updatedTasks);
+      setFilteredTasks(updatedTasks);
       setShowModal(false);
       setEditingTask(null);
     } catch (error) {
@@ -261,7 +291,9 @@ const TaskManager = ({ theme, setTheme }) => {
 
     try {
       await axios.delete(`${API}/tasks/${taskId}`);
-      setTasks(tasks.filter(task => task.id !== taskId));
+      const updatedTasks = tasks.filter(task => task.id !== taskId);
+      setTasks(updatedTasks);
+      setFilteredTasks(updatedTasks);
     } catch (error) {
       console.error('Error deleting task:', error);
     }
@@ -270,7 +302,9 @@ const TaskManager = ({ theme, setTheme }) => {
   const handleStatusChange = async (taskId, newStatus) => {
     try {
       const response = await axios.put(`${API}/tasks/${taskId}`, { status: newStatus });
-      setTasks(tasks.map(task => task.id === taskId ? response.data : task));
+      const updatedTasks = tasks.map(task => task.id === taskId ? response.data : task);
+      setTasks(updatedTasks);
+      setFilteredTasks(updatedTasks);
     } catch (error) {
       console.error('Error updating task status:', error);
     }
@@ -286,12 +320,17 @@ const TaskManager = ({ theme, setTheme }) => {
     setEditingTask(null);
   };
 
+  const handleMoodFiltered = (moodFilteredTasks) => {
+    setFilteredTasks(moodFilteredTasks);
+  };
+
   const filterOptions = [
     { value: 'all', label: 'All Tasks' },
     { value: 'todo', label: 'To Do' },
     { value: 'in_progress', label: 'In Progress' },
     { value: 'completed', label: 'Completed' },
-    { value: 'overdue', label: 'Overdue' }
+    { value: 'overdue', label: 'Overdue' },
+    { value: 'habits', label: '🌱 Habit Tasks' }
   ];
 
   const sortOptions = [
@@ -303,7 +342,7 @@ const TaskManager = ({ theme, setTheme }) => {
 
   if (loading) {
     return (
-      <Layout>
+      <Layout theme={theme} setTheme={setTheme}>
         <LoadingSpinner text="Loading tasks..." />
       </Layout>
     );
@@ -319,21 +358,41 @@ const TaskManager = ({ theme, setTheme }) => {
       />
       
       <Header 
-        title="Task Manager" 
-        subtitle="Manage your personal tasks and stay organized"
+        title="Smart Task Manager" 
+        subtitle="AI-powered task organization with mood curation"
         actions={
-          <Button
-            variant="primary"
-            onClick={() => setShowModal(true)}
-          >
-            <PlusIcon size={18} />
-            Add Task
-          </Button>
+          <div className="flex gap-3">
+            <button
+              onClick={() => setShowMoodCurator(!showMoodCurator)}
+              className={`px-4 py-2 rounded-xl font-medium transition-all ${
+                showMoodCurator 
+                  ? 'bg-gradient-to-r from-pink-500 to-purple-500 text-white shadow-lg' 
+                  : 'bg-white text-gray-700 border border-gray-300 hover:border-purple-400'
+              }`}
+            >
+              {showMoodCurator ? '🎭 Hide Mood' : '🎭 Mood Mode'}
+            </button>
+            <Button
+              variant="primary"
+              onClick={() => setShowModal(true)}
+            >
+              <PlusIcon size={18} />
+              Add Smart Task
+            </Button>
+          </div>
         }
       />
 
+      {/* Mood-Based Curation */}
+      {showMoodCurator && (
+        <MoodBasedCurator 
+          tasks={tasks} 
+          onTasksFiltered={handleMoodFiltered}
+        />
+      )}
+
       {/* Filters */}
-      <div className="bg-white rounded-2xl p-6 mb-6 shadow-sm border border-gray-100">
+      <div className="bg-white bg-opacity-95 backdrop-filter backdrop-blur-lg rounded-2xl p-6 mb-6 shadow-lg border border-white border-opacity-20">
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
           <div className="flex gap-4 flex-1">
             <div>
@@ -354,26 +413,26 @@ const TaskManager = ({ theme, setTheme }) => {
             </div>
           </div>
           <div className="text-sm text-gray-600 pt-6">
-            Showing {filteredTasks.length} of {tasks.length} tasks
+            Showing {displayTasks.length} of {tasks.length} tasks
           </div>
         </div>
       </div>
 
       {/* Tasks Grid */}
-      {filteredTasks.length === 0 ? (
+      {displayTasks.length === 0 ? (
         <EmptyState
           icon={TaskIcon}
           title="No tasks found"
           description={
             filter === 'all' 
-              ? "You haven't created any tasks yet. Click the 'Add Task' button to get started!"
+              ? "Create your first smart task! Use keywords like 'daily exercise' or 'weekly review' to unlock habit tracking and mood suggestions."
               : `No tasks match your current filter: ${filterOptions.find(opt => opt.value === filter)?.label}`
           }
           action={
             filter === 'all' ? (
               <Button variant="primary" onClick={() => setShowModal(true)}>
                 <PlusIcon size={18} />
-                Create Your First Task
+                Create Your First Smart Task
               </Button>
             ) : (
               <Button variant="secondary" onClick={() => setFilter('all')}>
@@ -384,7 +443,7 @@ const TaskManager = ({ theme, setTheme }) => {
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredTasks.map((task) => (
+          {displayTasks.map((task) => (
             <TaskCard
               key={task.id}
               task={task}
@@ -396,11 +455,11 @@ const TaskManager = ({ theme, setTheme }) => {
         </div>
       )}
 
-      {/* Task Modal */}
+      {/* Enhanced Task Modal */}
       <Modal
         isOpen={showModal}
         onClose={handleModalClose}
-        title={editingTask ? 'Edit Task' : 'Create New Task'}
+        title={editingTask ? 'Edit Smart Task' : 'Create New Smart Task'}
         size="lg"
       >
         <TaskForm

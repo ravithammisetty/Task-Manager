@@ -104,13 +104,13 @@ class BackendTester:
 
     def test_duplicate_registration(self):
         """Test duplicate email registration should fail"""
-        if not self.test_user_id:
+        if not self.test_user_id or not self.test_user_email:
             self.log_result("Duplicate Registration", False, "No test user created", 0)
             return False
             
         # Try to register with same email
         user_data = {
-            "email": f"sarah.johnson+{int(time.time())-1}@techcorp.com",  # Use previous email
+            "email": self.test_user_email,  # Use same email
             "name": "Another Sarah",
             "password": "AnotherPass123!"
         }

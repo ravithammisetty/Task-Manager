@@ -188,35 +188,41 @@ const IntelligentDashboard = ({ theme, setTheme }) => {
   ];
 
   return (
-    <Layout theme={theme} setTheme={setTheme}>
-      <Navigation 
-        activeTab="dashboard" 
-        onTabChange={handleNavigation}
-        user={user}
-        onLogout={handleLogout}
-      />
-      
-      <Header 
-        title="🚀 Intelligent Productivity Hub" 
-        subtitle="AI-powered emotional intelligence meets gamified productivity"
-        actions={
-          <div className="flex gap-2">
-            {panels.map((panel) => (
-              <button
-                key={panel.key}
-                onClick={() => setActivePanel(panel.key)}
-                className={`px-3 py-2 rounded-xl text-sm font-medium transition-all ${
-                  activePanel === panel.key
-                    ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-lg scale-105'
-                    : 'bg-white bg-opacity-80 text-gray-700 hover:bg-opacity-100 hover:shadow-md'
-                }`}
-              >
-                {panel.icon} {panel.label}
-              </button>
-            ))}
-          </div>
-        }
-      />
+    <FuturisticBackground 
+      moodState={currentMood}
+      intensity={backgroundIntensity}
+      theme={theme.includes('dark') ? 'dark' : 'light'}
+      focusMode={focusMode}
+    >
+      <Layout theme={theme} setTheme={setTheme}>
+        <Navigation 
+          activeTab="dashboard" 
+          onTabChange={handleNavigation}
+          user={user}
+          onLogout={handleLogout}
+        />
+        
+        <Header 
+          title="🚀 Intelligent Productivity Hub" 
+          subtitle="AI-powered emotional intelligence meets gamified productivity"
+          actions={
+            <div className="flex gap-2">
+              {panels.map((panel) => (
+                <button
+                  key={panel.key}
+                  onClick={() => setActivePanel(panel.key)}
+                  className={`px-3 py-2 rounded-xl text-sm font-medium transition-all backdrop-filter backdrop-blur-lg ${
+                    activePanel === panel.key
+                      ? 'bg-white bg-opacity-30 text-white shadow-lg scale-105 border border-white border-opacity-30'
+                      : 'bg-white bg-opacity-20 text-gray-800 hover:bg-opacity-30 hover:shadow-md border border-white border-opacity-20'
+                  }`}
+                >
+                  {panel.icon} {panel.label}
+                </button>
+              ))}
+            </div>
+          }
+        />
 
       {/* Dynamic Panel Content */}
       <div className="space-y-6">

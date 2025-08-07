@@ -117,9 +117,28 @@ const IntelligentDashboard = ({ theme, setTheme }) => {
     setFilteredTasks(filtered);
   };
 
+  const handleMoodChange = (newMood) => {
+    setCurrentMood(newMood);
+    // Adjust background intensity based on mood energy
+    const moodIntensities = {
+      energetic: 0.9,
+      focused: 0.6,
+      creative: 0.8,
+      social: 0.7,
+      learning: 0.5,
+      maintenance: 0.4,
+      neutral: 0.7
+    };
+    setBackgroundIntensity(moodIntensities[newMood] || 0.7);
+  };
+
   const handleMoodHistoryUpdate = (newEntry) => {
     const updated = [newEntry, ...moodHistory.slice(0, 49)]; // Keep last 50
     saveMoodHistory(updated);
+    // Update current mood based on most recent entry
+    if (newEntry.mood) {
+      handleMoodChange(newEntry.mood);
+    }
   };
 
   const handleFocusComplete = (focusSession) => {

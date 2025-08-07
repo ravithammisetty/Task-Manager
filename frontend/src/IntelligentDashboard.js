@@ -331,6 +331,7 @@ const IntelligentDashboard = ({ theme, setTheme }) => {
           <EnhancedMoodCurator 
             tasks={allTasks} 
             onTasksFiltered={handleMoodFiltered}
+            onMoodChange={handleMoodChange}
             onMoodHistoryUpdate={handleMoodHistoryUpdate}
             user={user}
           />

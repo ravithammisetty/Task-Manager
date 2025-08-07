@@ -307,20 +307,67 @@ async def get_task(task_id: str, current_user: User = Depends(get_current_user))
 
 @api_router.put("/tasks/{task_id}", response_model=Task)
 async def update_task(task_id: str, task_data: TaskUpdate, current_user: User = Depends(get_current_user)):
-    task = await db.tasks.find_one({"id": task_id, "user_id": current_user.id})
-    if not task:
-        raise HTTPException(status_code=404, detail="Task not found")
-    
-    update_data = task_data.dict(exclude_unset=True)
-    update_data["updated_at"] = datetime.utcnow()
-    
-    await db.tasks.update_one(
-        {"id": task_id, "user_id": current_user.id},
-        {"$set": update_data}
-    )
-    
-    updated_task = await db.tasks.find_one({"id": task_id, "user_id": current_user.id})
-    return Task(**updated_task)
+    try:
+        # Validate task ID format
+        try:
+            uuid.UUID(task_id)
+        except ValueError:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid task ID format"
+            )
+        
+        task = await db.tasks.find_one({"id": task_id, "user_id": current_user.id})
+        if not task:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Task not found"
+            )
+        
+        update_data = task_data.dict(exclude_unset=True)
+        
+        # Validate status if provided
+        if "status" in update_data:
+            valid_statuses = ["todo", "in_progress", "completed"]
+            if update_data["status"] not in valid_statuses:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=f"Status must be one of: {', '.join(valid_statuses)}"
+                )
+        
+        # Validate priority if provided
+        if "priority" in update_data:
+            valid_priorities = ["low", "medium", "high"]
+            if update_data["priority"] not in valid_priorities:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail=f"Priority must be one of: {', '.join(valid_priorities)}"
+                )
+        
+        # Validate title if provided
+        if "title" in update_data and (not update_data["title"] or update_data["title"].strip() == ""):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Task title cannot be empty"
+            )
+        
+        update_data["updated_at"] = datetime.utcnow()
+        
+        await db.tasks.update_one(
+            {"id": task_id, "user_id": current_user.id},
+            {"$set": update_data}
+        )
+        
+        updated_task = await db.tasks.find_one({"id": task_id, "user_id": current_user.id})
+        return Task(**updated_task)
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Task update error: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Task update failed"
+        )
 
 @api_router.delete("/tasks/{task_id}")
 async def delete_task(task_id: str, current_user: User = Depends(get_current_user)):

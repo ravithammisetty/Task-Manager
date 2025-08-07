@@ -76,11 +76,11 @@ class BackendTester:
 
     def test_user_registration(self):
         """Test user registration endpoint"""
-        test_email = f"sarah.johnson+{int(time.time())}@techcorp.com"
+        self.test_user_email = f"sarah.johnson+{int(time.time())}@techcorp.com"
         user_data = {
-            "email": test_email,
+            "email": self.test_user_email,
             "name": "Sarah Johnson",
-            "password": "SecurePass123!"
+            "password": self.test_user_password
         }
         
         response, response_time, error = self.make_request("POST", "/auth/register", user_data)
@@ -91,7 +91,7 @@ class BackendTester:
             
         if response.status_code == 200:
             data = response.json()
-            if "id" in data and "email" in data and data["email"] == test_email:
+            if "id" in data and "email" in data and data["email"] == self.test_user_email:
                 self.test_user_id = data["id"]
                 self.log_result("User Registration", True, f"User created successfully with ID: {data['id']}", response_time)
                 return True

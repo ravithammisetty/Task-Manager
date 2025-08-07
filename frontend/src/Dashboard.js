@@ -16,7 +16,7 @@ import {
 } from './Components';
 import { API } from './App';
 
-const Dashboard = () => {
+const Dashboard = ({ theme, setTheme }) => {
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');

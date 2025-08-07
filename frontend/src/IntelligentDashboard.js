@@ -32,6 +32,8 @@ const IntelligentDashboard = ({ theme, setTheme }) => {
   const [achievements, setAchievements] = useState([]);
   const [moodHistory, setMoodHistory] = useState([]);
   const [focusMode, setFocusMode] = useState(false);
+  const [currentMood, setCurrentMood] = useState('neutral');
+  const [backgroundIntensity, setBackgroundIntensity] = useState(0.7);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [activePanel, setActivePanel] = useState('overview');

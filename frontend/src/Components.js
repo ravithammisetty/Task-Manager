@@ -3,8 +3,8 @@ import React, { useState } from 'react';
 // Layout Components
 export const Layout = ({ children, theme, setTheme }) => {
   return (
-    <div className="min-h-screen">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen relative">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {children}
         {theme && setTheme && <ThemeSelector theme={theme} setTheme={setTheme} />}
       </div>

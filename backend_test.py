@@ -108,20 +108,27 @@ class BackendTester:
             self.log_result("Duplicate Registration", False, "No test user created", 0)
             return False
             
-        # Try to register with same email
+        # Try to register with same email - don't include auth token
         user_data = {
             "email": self.test_user_email,  # Use same email
             "name": "Another Sarah",
             "password": "AnotherPass123!"
         }
         
+        # Temporarily remove auth token for registration test
+        temp_token = self.auth_token
+        self.auth_token = None
+        
         response, response_time, error = self.make_request("POST", "/auth/register", user_data, expect_error=True)
+        
+        # Restore token
+        self.auth_token = temp_token
         
         if response and response.status_code == 400:
             self.log_result("Duplicate Registration", True, "Correctly rejected duplicate email", response_time)
             return True
         else:
-            response_info = f"Status: {response.status_code if response else 'None'}, Body: {response.text if response else 'None'}"
+            response_info = f"Status: {response.status_code if response else 'None'}, Body: {response.text if response else 'None'}, Error: {error if error else 'None'}"
             self.log_result("Duplicate Registration", False, f"Should have rejected duplicate email - {response_info}", response_time)
             return False
 

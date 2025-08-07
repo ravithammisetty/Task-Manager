@@ -3,7 +3,7 @@ import axios from 'axios';
 import { API } from './App';
 
 // Enhanced Mood-Based Task Curation with AI Intelligence
-export const EnhancedMoodCurator = ({ tasks, onTasksFiltered, user }) => {
+export const EnhancedMoodCurator = ({ tasks, onTasksFiltered, onMoodChange, user }) => {
   const [selectedMood, setSelectedMood] = useState('');
   const [moodHistory, setMoodHistory] = useState([]);
   const [aiInsight, setAiInsight] = useState('');

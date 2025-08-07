@@ -150,6 +150,13 @@ export const EnhancedMoodCurator = ({ tasks, onTasksFiltered, user }) => {
         tasksAvailable: tasks.length
       };
       setMoodHistory(prev => [moodEntry, ...prev.slice(0, 9)]); // Keep last 10
+      
+      // Store in localStorage for persistence
+      if (user?.id) {
+        const existingHistory = JSON.parse(localStorage.getItem(`moodHistory_${user.id}`) || '[]');
+        const updatedHistory = [moodEntry, ...existingHistory.slice(0, 49)];
+        localStorage.setItem(`moodHistory_${user.id}`, JSON.stringify(updatedHistory));
+      }
     }
     
     const filteredTasks = newMood ? intelligentTaskFilter(newMood, tasks) : tasks;

@@ -209,7 +209,7 @@ const KanbanColumn = ({ title, tasks, status, onTaskDrop, onEdit, onDelete, onDr
   );
 };
 
-const ProjectKanban = () => {
+const ProjectKanban = ({ theme, setTheme }) => {
   const { projectId } = useParams();
   const [project, setProject] = useState(null);
   const [tasks, setTasks] = useState([]);

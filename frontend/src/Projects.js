@@ -106,7 +106,7 @@ const ProjectCard = ({ project, taskCount, onEdit, onDelete, onView }) => {
   );
 };
 
-const Projects = () => {
+const Projects = ({ theme, setTheme }) => {
   const [projects, setProjects] = useState([]);
   const [projectTasks, setProjectTasks] = useState({});
   const [loading, setLoading] = useState(true);

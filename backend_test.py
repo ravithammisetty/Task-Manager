@@ -197,11 +197,12 @@ class BackendTester:
         # Restore token
         self.auth_token = temp_token
         
-        if response and response.status_code == 403:
+        if response and response.status_code == 401:
             self.log_result("Protected Route No Token", True, "Correctly rejected request without token", response_time)
             return True
         else:
-            self.log_result("Protected Route No Token", False, "Should have rejected request without token", response_time)
+            response_info = f"Status: {response.status_code if response else 'None'}, Body: {response.text if response else 'None'}"
+            self.log_result("Protected Route No Token", False, f"Should have rejected request without token - {response_info}", response_time)
             return False
 
     def test_auth_me_endpoint(self):

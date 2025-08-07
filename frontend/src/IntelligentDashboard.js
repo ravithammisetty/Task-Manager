@@ -451,7 +451,6 @@ const IntelligentDashboard = ({ theme, setTheme }) => {
     </Layout>
   </FuturisticBackground>
   );
-  );
 };
 
 export default IntelligentDashboard;

@@ -142,6 +142,11 @@ export const EnhancedMoodCurator = ({ tasks, onTasksFiltered, onMoodChange, user
     const newMood = selectedMood === mood ? '' : mood;
     setSelectedMood(newMood);
     
+    // Communicate mood change to parent component
+    if (onMoodChange) {
+      onMoodChange(newMood || 'neutral');
+    }
+    
     // Record mood history
     if (newMood) {
       const moodEntry = {

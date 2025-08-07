@@ -144,6 +144,9 @@ const IntelligentDashboard = ({ theme, setTheme }) => {
   const handleFocusComplete = (focusSession) => {
     // You could integrate this with achievements or stats
     console.log('Focus session completed:', focusSession);
+    // Briefly reduce background intensity after focus session
+    setBackgroundIntensity(0.3);
+    setTimeout(() => setBackgroundIntensity(0.7), 3000);
   };
 
   const handleAchievementUnlocked = (achievement) => {

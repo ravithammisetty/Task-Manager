@@ -218,7 +218,7 @@ const Projects = ({ theme, setTheme }) => {
   }
 
   return (
-    <Layout>
+    <Layout theme={theme} setTheme={setTheme}>
       <Navigation 
         activeTab="projects" 
         onTabChange={(tab) => navigate(`/${tab}`)}

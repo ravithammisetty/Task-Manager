@@ -21,6 +21,8 @@ class BackendTester:
         self.session.timeout = TIMEOUT
         self.auth_token = None
         self.test_user_id = None
+        self.test_user_email = None
+        self.test_user_password = "SecurePass123!"
         self.test_results = []
         self.created_tasks = []
         self.created_projects = []

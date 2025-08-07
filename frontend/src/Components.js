@@ -1,11 +1,65 @@
 import React, { useState } from 'react';
 
 // Layout Components
-export const Layout = ({ children }) => {
+export const Layout = ({ children, theme, setTheme }) => {
   return (
-    <div className="min-h-screen bg-purple-50">
+    <div className="min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {children}
+        {theme && setTheme && <ThemeSelector theme={theme} setTheme={setTheme} />}
+      </div>
+    </div>
+  );
+};
+
+// Theme Selector Component
+export const ThemeSelector = ({ theme, setTheme }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  const themes = [
+    { key: 'theme-ethereal', name: '🌟 Ethereal Gradient', preview: 'linear-gradient(135deg, #667eea, #764ba2)' },
+    { key: 'theme-cosmic', name: '🌌 Cosmic Night', preview: 'linear-gradient(135deg, #1e3c72, #2a5298)' },
+    { key: 'theme-professional', name: '💼 Professional', preview: 'linear-gradient(135deg, #f5f7fa, #c3cfe2)' },
+    { key: 'theme-dark-ethereal', name: '🌙 Dark Ethereal', preview: 'linear-gradient(135deg, #1a1a2e, #16213e)' },
+    { key: 'theme-midnight', name: '🌃 Midnight', preview: 'linear-gradient(135deg, #0c0c0c, #1a1a2e)' }
+  ];
+
+  return (
+    <div className="fixed bottom-6 right-6 z-50">
+      <div className="relative">
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="w-12 h-12 rounded-full bg-white shadow-lg border border-gray-200 flex items-center justify-center hover:shadow-xl transition-all"
+          title="Change Theme"
+        >
+          🎨
+        </button>
+        
+        {isOpen && (
+          <div className="absolute bottom-14 right-0 bg-white rounded-2xl shadow-2xl border border-gray-200 p-4 min-w-60">
+            <h3 className="font-semibold text-gray-900 mb-3 text-sm">Choose Theme</h3>
+            <div className="space-y-2">
+              {themes.map((themeOption) => (
+                <button
+                  key={themeOption.key}
+                  onClick={() => {
+                    setTheme(themeOption.key);
+                    setIsOpen(false);
+                  }}
+                  className={`w-full flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 transition-colors ${
+                    theme === themeOption.key ? 'bg-purple-50 border border-purple-200' : ''
+                  }`}
+                >
+                  <div 
+                    className="w-6 h-6 rounded-full border border-gray-200"
+                    style={{ background: themeOption.preview }}
+                  />
+                  <span className="text-sm font-medium text-gray-700">{themeOption.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

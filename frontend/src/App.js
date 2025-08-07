@@ -91,11 +91,13 @@ function AppRoutes() {
 }
 
 function App() {
+  const [theme, setTheme] = useState('theme-ethereal');
+
   return (
-    <div className="App min-h-screen bg-purple-50">
+    <div className={`App min-h-screen ${theme}`}>
       <BrowserRouter>
         <AuthProvider>
-          <AppRoutes />
+          <AppRoutes theme={theme} setTheme={setTheme} />
         </AuthProvider>
       </BrowserRouter>
     </div>

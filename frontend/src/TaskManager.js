@@ -310,7 +310,7 @@ const TaskManager = ({ theme, setTheme }) => {
   }
 
   return (
-    <Layout>
+    <Layout theme={theme} setTheme={setTheme}>
       <Navigation 
         activeTab="tasks" 
         onTabChange={(tab) => navigate(`/${tab}`)}

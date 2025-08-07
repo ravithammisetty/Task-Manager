@@ -121,7 +121,8 @@ class BackendTester:
             self.log_result("Duplicate Registration", True, "Correctly rejected duplicate email", response_time)
             return True
         else:
-            self.log_result("Duplicate Registration", False, "Should have rejected duplicate email", response_time)
+            response_info = f"Status: {response.status_code if response else 'None'}, Body: {response.text if response else 'None'}"
+            self.log_result("Duplicate Registration", False, f"Should have rejected duplicate email - {response_info}", response_time)
             return False
 
     def test_user_login(self):

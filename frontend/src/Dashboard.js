@@ -74,7 +74,7 @@ const Dashboard = ({ theme, setTheme }) => {
   }
 
   return (
-    <Layout>
+    <Layout theme={theme} setTheme={setTheme}>
       <Navigation 
         activeTab="dashboard" 
         onTabChange={handleNavigation}

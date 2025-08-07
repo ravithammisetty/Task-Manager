@@ -41,7 +41,7 @@ const Register = ({ theme, setTheme }) => {
   };
 
   return (
-    <Layout>
+    <Layout theme={theme} setTheme={setTheme}>
       <div className="min-h-screen flex items-center justify-center py-12">
         <div className="max-w-md w-full">
           <div className="bg-white rounded-2xl p-8 shadow-sm border border-gray-100">

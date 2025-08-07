@@ -52,37 +52,37 @@ const PublicRoute = ({ children }) => {
   return user ? <Navigate to="/dashboard" /> : children;
 };
 
-function AppRoutes() {
+function AppRoutes({ theme, setTheme }) {
   return (
     <Routes>
       <Route path="/login" element={
         <PublicRoute>
-          <Login />
+          <Login theme={theme} setTheme={setTheme} />
         </PublicRoute>
       } />
       <Route path="/register" element={
         <PublicRoute>
-          <Register />
+          <Register theme={theme} setTheme={setTheme} />
         </PublicRoute>
       } />
       <Route path="/dashboard" element={
         <ProtectedRoute>
-          <Dashboard />
+          <Dashboard theme={theme} setTheme={setTheme} />
         </ProtectedRoute>
       } />
       <Route path="/tasks" element={
         <ProtectedRoute>
-          <TaskManager />
+          <TaskManager theme={theme} setTheme={setTheme} />
         </ProtectedRoute>
       } />
       <Route path="/projects" element={
         <ProtectedRoute>
-          <Projects />
+          <Projects theme={theme} setTheme={setTheme} />
         </ProtectedRoute>
       } />
       <Route path="/projects/:projectId" element={
         <ProtectedRoute>
-          <ProjectKanban />
+          <ProjectKanban theme={theme} setTheme={setTheme} />
         </ProtectedRoute>
       } />
       <Route path="/" element={<Navigate to="/dashboard" />} />

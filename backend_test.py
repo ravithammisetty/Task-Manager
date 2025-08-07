@@ -169,13 +169,21 @@ class BackendTester:
             "password": "wrongpassword"
         }
         
+        # Don't include auth token for login test
+        temp_token = self.auth_token
+        self.auth_token = None
+        
         response, response_time, error = self.make_request("POST", "/auth/login", login_data, expect_error=True)
+        
+        # Restore token
+        self.auth_token = temp_token
         
         if response and response.status_code == 400:
             self.log_result("Invalid Login", True, "Correctly rejected invalid credentials", response_time)
             return True
         else:
-            self.log_result("Invalid Login", False, "Should have rejected invalid credentials", response_time)
+            response_info = f"Status: {response.status_code if response else 'None'}, Body: {response.text if response else 'None'}"
+            self.log_result("Invalid Login", False, f"Should have rejected invalid credentials - {response_info}", response_time)
             return False
 
     def test_protected_route_without_token(self):

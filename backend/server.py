@@ -177,16 +177,34 @@ async def register(user_data: UserCreate):
 
 @api_router.post("/auth/login")
 async def login(login_data: UserLogin):
-    user = await db.users.find_one({"email": login_data.email})
-    if not user or not verify_password(login_data.password, user["password_hash"]):
-        raise HTTPException(status_code=400, detail="Invalid email or password")
-    
-    access_token = create_access_token(data={"sub": user["id"]})
-    return {
-        "access_token": access_token,
-        "token_type": "bearer",
-        "user": UserResponse(**user)
-    }
+    try:
+        user = await db.users.find_one({"email": login_data.email})
+        if not user:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid email or password"
+            )
+        
+        if not verify_password(login_data.password, user["password_hash"]):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid email or password"
+            )
+        
+        access_token = create_access_token(data={"sub": user["id"]})
+        return {
+            "access_token": access_token,
+            "token_type": "bearer",
+            "user": UserResponse(**user)
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Login error: {str(e)}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Login failed"
+        )
 
 @api_router.get("/auth/me", response_model=UserResponse)
 async def get_me(current_user: User = Depends(get_current_user)):

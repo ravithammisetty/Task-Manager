@@ -5,7 +5,7 @@ import axios from "axios";
 import { AuthProvider, useAuth } from "./AuthContext";
 import Login from "./Login";
 import Register from "./Register";
-import Dashboard from "./Dashboard";
+import Dashboard from "./IntelligentDashboard";
 import TaskManager from "./TaskManager";
 import Projects from "./Projects";
 import ProjectKanban from "./ProjectKanban";

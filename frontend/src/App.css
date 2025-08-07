@@ -13,6 +13,151 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Enhanced Background Themes */
+.theme-ethereal {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+  background-size: 400% 400%;
+  animation: etherealGradient 15s ease infinite;
+  position: relative;
+}
+
+.theme-ethereal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+@keyframes etherealGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.theme-cosmic {
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 35%, #667eea 70%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.theme-cosmic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 50px 50px, 30px 30px;
+  animation: twinkle 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.theme-professional {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 50%, #667eea 100%);
+  position: relative;
+}
+
+.theme-professional::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(45deg, rgba(102, 126, 234, 0.03) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(102, 126, 234, 0.03) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(102, 126, 234, 0.03) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(102, 126, 234, 0.03) 75%);
+  background-size: 30px 30px;
+  background-position: 0 0, 0 15px, 15px -15px, -15px 0px;
+  pointer-events: none;
+}
+
+/* Dark Mode Themes */
+.theme-dark-ethereal {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #533483 75%, #7209b7 100%);
+  background-size: 400% 400%;
+  animation: etherealGradient 15s ease infinite;
+  position: relative;
+}
+
+.theme-dark-ethereal::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.theme-midnight {
+  background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 35%, #16213e 70%, #0f3460 100%);
+  position: relative;
+}
+
+.theme-midnight::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 15% 85%, rgba(102, 126, 234, 0.2) 0%, transparent 25%),
+    radial-gradient(circle at 85% 15%, rgba(118, 75, 162, 0.15) 0%, transparent 25%),
+    radial-gradient(circle at 50% 50%, rgba(83, 52, 131, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Enhanced card contrast for themes */
+.theme-ethereal .bg-white,
+.theme-cosmic .bg-white,
+.theme-professional .bg-white,
+.theme-dark-ethereal .bg-white,
+.theme-midnight .bg-white {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Dark mode card adjustments */
+.theme-dark-ethereal .bg-white,
+.theme-midnight .bg-white {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.theme-dark-ethereal .text-gray-900,
+.theme-midnight .text-gray-900 {
+  color: white !important;
+}
+
+.theme-dark-ethereal .text-gray-600,
+.theme-midnight .text-gray-600 {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
 .App {
   text-align: left;
 }
